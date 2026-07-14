@@ -1,0 +1,59 @@
+<section class="hero">
+  <p class="badge">{{ 'brand.name' | t }} <span>{{ 'brand.badge' | t }}</span></p>
+  <h1>{{ 'home.title' | t }}</h1>
+  <p class="lead">{{ 'home.subtitle' | t }}</p>
+</section>
+
+<div class="grid">
+  <article class="card">
+    <h2>{{ 'home.api_status' | t }}</h2>
+    @if (loading()) {
+      <p class="muted">{{ 'common.loading' | t }}</p>
+    } @else if (healthError()) {
+      <pre class="status err">{{ healthError()! | t }}</pre>
+    } @else if (health()) {
+      <pre class="status" [class.ok]="health()!.ok" [class.err]="!health()!.ok">{{ health() | json }}</pre>
+    }
+    <button type="button" class="btn" (click)="refresh()">{{ 'common.retry' | t }}</button>
+  </article>
+
+  <article class="card">
+    <h2>{{ 'home.db_status' | t }}</h2>
+    @if (health()?.db; as db) {
+      <p class="pill" [class.ok]="db.ok" [class.err]="!db.ok">
+        {{ db.ok ? 'PostgreSQL OK' : ('errors.db_down' | t) }}
+      </p>
+      @if (db.now) {
+        <p class="muted"><code>{{ db.now }}</code></p>
+      }
+      @if (db.error) {
+        <pre class="status err">{{ db.error }}</pre>
+      }
+    } @else {
+      <p class="muted">—</p>
+    }
+  </article>
+
+  <article class="card">
+    <h2>{{ 'home.sse_status' | t }}</h2>
+    <p class="pill" [class.ok]="rt.status() === 'open'" [class.err]="rt.status() === 'error'">
+      {{ rt.status() }}
+    </p>
+    <p class="muted last">{{ rt.lastEvent() || '…' }}</p>
+    <div class="row">
+      <button type="button" class="btn" (click)="rt.connect()">Reconnect</button>
+      <button type="button" class="btn secondary" (click)="ping()">Broadcast ping</button>
+    </div>
+  </article>
+
+  <article class="card">
+    <h2>{{ 'home.stack_title' | t }}</h2>
+    <ul class="meta">
+      <li><span>apiUrl</span> <code>{{ env.apiUrl }}</code></li>
+      <li><span>sseUrl</span> <code>{{ env.sseUrl }}</code></li>
+      <li><span>production</span> <code>{{ env.production }}</code></li>
+      <li><span>firebase</span> <code>{{ env.firebase.projectId }}</code></li>
+    </ul>
+    <p class="muted">{{ 'home.next_steps' | t }}</p>
+  </article>
+</div>

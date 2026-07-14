@@ -1,0 +1,21 @@
+@if (texts.ready()) {
+  <div class="shell">
+    <header class="top">
+      <div class="inner">
+        <a routerLink="/" class="brand">
+          {{ 'brand.name' | t }}
+          <span>{{ 'brand.badge' | t }}</span>
+        </a>
+        <div class="live">
+          <i></i>
+          <span>{{ 'brand.live_label' | t }}</span>
+        </div>
+      </div>
+    </header>
+    <main class="main">
+      <router-outlet />
+    </main>
+  </div>
+} @else {
+  <p class="boot">Cargando…</p>
+}

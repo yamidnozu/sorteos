@@ -1,0 +1,28 @@
+{
+  "brand": {
+    "name": "VECINOS",
+    "badge": "PRO",
+    "live_label": "SISTEMA EN VIVO",
+    "tagline": "Sorteos en tiempo real"
+  },
+  "common": {
+    "loading": "Cargando…",
+    "retry": "Reintentar",
+    "error_generic": "Algo salió mal",
+    "ok": "OK"
+  },
+  "home": {
+    "title": "Listo para construir",
+    "subtitle": "Front Angular + API + PostgreSQL + SSE. Sube evidencias a la carpeta de la VPS.",
+    "api_status": "Estado de la API",
+    "db_status": "Base de datos",
+    "sse_status": "Tiempo real (SSE)",
+    "stack_title": "Stack local",
+    "next_steps": "Siguiente: eventos, grid de boletas, holds 5 min y panel admin."
+  },
+  "errors": {
+    "api_unreachable": "No se pudo conectar con la API. ¿Está corriendo en el puerto configurado?",
+    "db_down": "La API responde pero PostgreSQL no.",
+    "sse_closed": "Conexión en vivo cerrada (se reintentará)."
+  }
+}

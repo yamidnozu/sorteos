@@ -6,17 +6,18 @@ frontend/dist/
 backend/dist/
 dist/
 
-# Env (secretos y config local)
+# Env
 .env
 .env.local
 .env.*.local
 backend/.env
-frontend/.env.local
-frontend/.env.production.local
-
-# Keep examples
-!.env.example
 !**/.env.example
+
+# Uploads (evidencias) — no versionar archivos reales
+backend/uploads/**
+!backend/uploads/.gitkeep
+!backend/uploads/evidences/
+!backend/uploads/evidences/.gitkeep
 
 # Logs / OS / IDE
 *.log
@@ -27,16 +28,20 @@ Thumbs.db
 .vscode/
 *.swp
 
-# Firebase / secrets locales
+# Firebase
 .firebase/
 *-debug.log
 .runtimeconfig.json
 
-# Configs sensibles del proyecto
+# Configs sensibles
 /ignored/**
 /ignored
+
+# Backup del shell Vite anterior
+frontend_vite_backup/
 
 # Coverage / misc
 coverage/
 .turbo/
 *.tsbuildinfo
+.angular/

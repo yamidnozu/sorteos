@@ -2,7 +2,7 @@
   "name": "sorteos",
   "private": true,
   "version": "0.1.0",
-  "description": "Sorteos — frontend en Firebase Hosting, API en local/VPS",
+  "description": "Sorteos — Angular + API + PostgreSQL (Hosting + VPS)",
   "scripts": {
     "dev": "concurrently -n web,api -c cyan,magenta \"npm run dev -w frontend\" \"npm run dev -w backend\"",
     "dev:web": "npm run dev -w frontend",
@@ -10,17 +10,23 @@
     "build": "npm run build -w frontend",
     "build:api": "npm run build -w backend",
     "start:api": "npm run start -w backend",
-    "deploy:hosting": "npm run build && firebase deploy --only hosting"
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run db:migrate -w backend",
+    "db:ping": "npm run db:ping -w backend",
+    "setup": "npm install && npm run db:up && node -e \"setTimeout(()=>{},3000)\" && npm run db:migrate",
+    "deploy:hosting": "npm run build && firebase deploy --only hosting",
+    "postinstall": "node scripts/dedupe-rxjs.cjs"
   },
   "workspaces": [
     "frontend",
     "backend"
   ],
+  "overrides": {
+    "rxjs": "7.8.2"
+  },
   "devDependencies": {
     "concurrently": "^9.1.2"
-  },
-  "optionalDependencies": {
-    "@rollup/rollup-win32-x64-msvc": "^4.52.5"
   },
   "engines": {
     "node": ">=20"

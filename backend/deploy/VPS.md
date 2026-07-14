@@ -4,7 +4,9 @@
 |------|--------|
 | IP | `31.220.104.130` |
 | Host | `srv974201.hstgr.cloud` |
-| Puerto API | `3000` (interno; en público mejor 443 vía nginx) |
+| Puerto API | `3001` en local dev (prod: 3000 interno + nginx 443) |
+| PostgreSQL | en la VPS (Docker o apt); local dev: Docker `localhost:5433` |
+| Uploads | `/var/sorteos/uploads` |
 
 ## Arquitectura
 

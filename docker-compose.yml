@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: sorteos-pg
+    restart: unless-stopped
+    ports:
+      # 5432 del host suele estar ocupado por otros contenedores; usamos 5433
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: sorteos
+      POSTGRES_PASSWORD: sorteos
+      POSTGRES_DB: sorteos
+    volumes:
+      - sorteos_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sorteos -d sorteos"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  sorteos_pg_data:
