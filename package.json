@@ -1,0 +1,28 @@
+{
+  "name": "sorteos",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Sorteos — frontend en Firebase Hosting, API en local/VPS",
+  "scripts": {
+    "dev": "concurrently -n web,api -c cyan,magenta \"npm run dev -w frontend\" \"npm run dev -w backend\"",
+    "dev:web": "npm run dev -w frontend",
+    "dev:api": "npm run dev -w backend",
+    "build": "npm run build -w frontend",
+    "build:api": "npm run build -w backend",
+    "start:api": "npm run start -w backend",
+    "deploy:hosting": "npm run build && firebase deploy --only hosting"
+  },
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "optionalDependencies": {
+    "@rollup/rollup-win32-x64-msvc": "^4.52.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

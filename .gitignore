@@ -1,2 +1,42 @@
+# Dependencies
+node_modules/
+
+# Builds
+frontend/dist/
+backend/dist/
+dist/
+
+# Env (secretos y config local)
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env.local
+frontend/.env.production.local
+
+# Keep examples
+!.env.example
+!**/.env.example
+
+# Logs / OS / IDE
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Firebase / secrets locales
+.firebase/
+*-debug.log
+.runtimeconfig.json
+
+# Configs sensibles del proyecto
 /ignored/**
 /ignored
+
+# Coverage / misc
+coverage/
+.turbo/
+*.tsbuildinfo
